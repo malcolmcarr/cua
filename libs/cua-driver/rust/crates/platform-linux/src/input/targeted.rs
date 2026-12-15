@@ -769,7 +769,7 @@ fn pointer_background(
     y: i32,
     op: &PointerOp,
 ) -> Result<DeliveryReport, TargetedInputError> {
-    use super as input;
+    use crate::input;
     let (lx, ly) = to_local(conn, root, target, x, y)?;
     let xid = u64::from(target);
     let result = match op {
@@ -948,7 +948,7 @@ fn keyboard_background(
     target: Window,
     op: &KeyOp,
 ) -> Result<DeliveryReport, TargetedInputError> {
-    use super as input;
+    use crate::input;
     let xid = u64::from(target);
     match op {
         KeyOp::Type(text) => input::send_type_text(xid, text).map_err(failed)?,
