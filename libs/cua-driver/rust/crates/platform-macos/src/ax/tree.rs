@@ -621,6 +621,13 @@ unsafe fn walk_element(
     lines.push((depth, line));
     nodes.push(node);
 
+    // A closed menu reports a 0x0 frame. Its items, hundreds across an app's menu bar, are not on
+    // screen and are most of what a window walk would read; the menu stays, and its items are
+    // walked once it opens.
+    if role == "AXMenu" && frame.is_none_or(|rect| rect[2] <= 0.0 || rect[3] <= 0.0) {
+        return;
+    }
+
     let children = copy_children(element);
     for child in children {
         walk_element(
